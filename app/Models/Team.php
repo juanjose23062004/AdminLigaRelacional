@@ -5,7 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class players extends Model
+class Team extends Model
 {
     use HasFactory;
+    public function president(){
+        return $this->belongsTo('app/Model/President');
+    }
 }
