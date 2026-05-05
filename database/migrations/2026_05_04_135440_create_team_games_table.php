@@ -14,14 +14,14 @@ return new class extends Migration
     {
         Schema::create('team_games', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('team_id');
+            $table->unsignedBigInteger('team_id')->nullable();
             $table->foreign('team_id')
                 ->references('id')
                 ->on('teams')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
 
-            $table->unsignedBigInteger('games_id');
+            $table->unsignedBigInteger('games_id')->nullable();
             $table->foreign('games_id')
                 ->references('id')
                 ->on('games')

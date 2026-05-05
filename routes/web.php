@@ -17,4 +17,4 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('consulte',[ConsultaController::class,'consulta']);
+Route::get('consulta',[ConsultaController::class,'consulta']);

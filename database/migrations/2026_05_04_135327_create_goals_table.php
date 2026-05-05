@@ -16,14 +16,14 @@ return new class extends Migration
             $table->string('name');
             $table->string('description');
 
-            $table->unsignedBigInteger('player_id');
+            $table->unsignedBigInteger('player_id')->nullable();
             $table->foreign('player_id')
                 ->references('id')
                 ->on('players')
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
 
-            $table->unsignedBigInteger('game_id');
+            $table->unsignedBigInteger('game_id')->nullable();
             $table->foreign('game_id')
                 ->references('id')
                 ->on('games')

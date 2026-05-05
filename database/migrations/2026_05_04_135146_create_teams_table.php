@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('city');
             $table->string('stadium');
             $table->integer('capacity');
-            $table->integer('year_of_fundation');
-            $table->unsignedBigInteger('president_id');
+            $table->date('year_of_fundation');
+            $table->unsignedBigInteger('president_id')->unique();
             $table->foreign('president_id')
                 ->references('id')
                 ->on('presidents')

@@ -9,6 +9,6 @@ class Team extends Model
 {
     use HasFactory;
     public function president(){
-        return $this->belongsTo('app/Model/President');
+        return $this->belongsTo('App\Models\President');
     }
 }
