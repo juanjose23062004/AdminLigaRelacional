@@ -12,7 +12,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('team_games', function (Blueprint $table) {
+        // Lo busca con la class
+        Schema::create('team_game', function (Blueprint $table) 
+        // Lo busca en orden alfabetico sin usar la class
+        // Schema::create('game_team', function (Blueprint $table) 
+        {
             $table->id();
             $table->unsignedBigInteger('team_id')->nullable();
             $table->foreign('team_id')
@@ -21,8 +25,8 @@ return new class extends Migration
                 ->onDelete('cascade')
                 ->onUpdate('cascade');
 
-            $table->unsignedBigInteger('games_id')->nullable();
-            $table->foreign('games_id')
+            $table->unsignedBigInteger('game_id')->nullable();
+            $table->foreign('game_id')
                 ->references('id')
                 ->on('games')
                 ->onDelete('cascade')
@@ -36,6 +40,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('team_games');
+        Schema::dropIfExists('team_game');
+        // Schema::dropIfExists('game_team');
     }
 };
